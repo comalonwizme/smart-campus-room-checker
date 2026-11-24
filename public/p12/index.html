@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Room B-204 Availability Checker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Room B-204 Availability</h1>
+    <p class="note">Fictional demo data only.</p>
+    <form id="form" novalidate>
+      <label for="start">Start time</label>
+      <input id="start" type="datetime-local" required>
+      <label for="duration">Duration (minutes, 1–120)</label>
+      <input id="duration" type="number" step="1" required>
+      <label class="check"><input id="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+      <button type="submit">Check availability</button>
+    </form>
+    <section id="result" role="status" aria-live="polite" hidden>
+      <strong id="decision"></strong>
+      <p id="message"></p>
+      <small>Code: <code id="code"></code></small>
+    </section>
+    <h2>Existing bookings (read-only)</h2>
+    <ul id="bookings"></ul>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>

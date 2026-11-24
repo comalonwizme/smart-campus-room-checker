@@ -63,3 +63,21 @@ Try the failure modes on the live demo: `?mock=slow` (timeout), `?mock=error` (A
 Results: 78/78 tests (14 original + 64 feature), build OK, 13/13 UI scenarios with the decision unchanged after "Explain". The rule files have no diff against `practice11-baseline`.
 
 ![AI explanation](screenshots/p11/desktop-02-overlap.png) ![fallback on timeout](screenshots/p11/mobile-07-timeout.png)
+
+## Practice #12 — code-based vs low-code (Lesson 12)
+Same feature, two implementations. The code-based one is a **separate static page** (`public/p12/`, plain JS, no dependencies) beside the React app; the React app and its 78 tests are unchanged (`git diff practice12-baseline -- src` is empty). The low-code one is built by hand in Appsmith (see `docs/practice-12/lowcode-guide.md`) and is **not done yet** unless the comparison matrix says otherwise.
+
+Run: `npm run build && npx vite preview --port 4173`, then open `http://localhost:4173/p12/index.html`. Tests: `npm run test:p12` (T1–T8 + 3 extra, "now" fixed at 2026-11-30T12:00) and `npm test` (78 baseline tests). UI check: `node scripts/p12-screenshots.mjs screenshots/p12`.
+
+| Task | Deliverable |
+|------|-------------|
+| #01 baseline | tag `practice12-baseline`; `docs/practice-12/baseline.md`; `evidence/p12/01-*`; `screenshots/p12/baseline-react-overlap.png` |
+| #02 shared contract | `docs/practice-12/requirements.md` |
+| #03 code-based | `public/p12/` (`src/validation.js`, `src/availability.js`, `src/data.js`, `src/ui.js`), `tests/p12/checker.test.js`, `evidence/p12/02-*`, `evidence/p12/03-ui-check.txt`, `screenshots/p12/` |
+| #04 low-code | `docs/practice-12/lowcode-guide.md` (instructions only; TO FILL) |
+| #05 identical tests | `docs/practice-12/test-results.md` (low-code column TO FILL) |
+| #06 effort comparison | `docs/practice-12/comparison.md` (times and low-code column TO FILL) |
+| #07 security review | `docs/practice-12/security-checklist.md` |
+| Reflection / submission | `docs/practice-12/ai-reflection.md` (to be written by the student), `docs/practice-12/submission.md` |
+
+Limitations: single room, fixed fictional data, nothing is stored or booked; local time with no time-zone handling; "future" means strictly after now; check order is input → duration → past → blocked → overlap.

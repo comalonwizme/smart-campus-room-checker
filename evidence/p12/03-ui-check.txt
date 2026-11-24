@@ -1,0 +1,19 @@
+desktop   T1-available     expected=AVAILABLE        observed=AVAILABLE        (Available) PASS
+desktop   T2-overlap       expected=OVERLAP          observed=OVERLAP          (Unavailable) PASS
+desktop   T3-blocked       expected=ROOM_BLOCKED     observed=ROOM_BLOCKED     (Unavailable) PASS
+desktop   T4-duration-0    expected=INVALID_DURATION observed=INVALID_DURATION (Unavailable) PASS
+desktop   T5-duration-121  expected=INVALID_DURATION observed=INVALID_DURATION (Unavailable) PASS
+desktop   T6-past          expected=START_IN_PAST    observed=START_IN_PAST    (Unavailable) PASS
+desktop   T7-adjacent      expected=AVAILABLE        observed=AVAILABLE        (Available) PASS
+desktop   X-empty-start    expected=INVALID_INPUT    observed=INVALID_INPUT    (Unavailable) PASS
+desktop: horizontalOverflow=false bookingsUnchanged=true consoleErrors=0
+mobile360 T1-available     expected=AVAILABLE        observed=AVAILABLE        (Available) PASS
+mobile360 T2-overlap       expected=OVERLAP          observed=OVERLAP          (Unavailable) PASS
+mobile360 T3-blocked       expected=ROOM_BLOCKED     observed=ROOM_BLOCKED     (Unavailable) PASS
+mobile360 T4-duration-0    expected=INVALID_DURATION observed=INVALID_DURATION (Unavailable) PASS
+mobile360 T5-duration-121  expected=INVALID_DURATION observed=INVALID_DURATION (Unavailable) PASS
+mobile360 T6-past          expected=START_IN_PAST    observed=START_IN_PAST    (Unavailable) PASS
+mobile360 T7-adjacent      expected=AVAILABLE        observed=AVAILABLE        (Available) PASS
+mobile360 X-empty-start    expected=INVALID_INPUT    observed=INVALID_INPUT    (Unavailable) PASS
+mobile360: horizontalOverflow=false bookingsUnchanged=true consoleErrors=0
+ALL UI CHECKS PASSED

@@ -1,0 +1,22 @@
+npm notice run smart-campus-room-checker@0.1.0 test:p12
+npm notice run node --test tests/p12/
+✔ T1: free slot 12:30, 60 min -> AVAILABLE (6.063804ms)
+✔ T2: 10:00, 60 min overlaps 09:00-10:30 -> OVERLAP (0.231381ms)
+✔ T3: free interval but room blocked -> ROOM_BLOCKED (0.184099ms)
+✔ T4: duration 0 -> INVALID_DURATION (0.163426ms)
+✔ T5: duration 121 -> INVALID_DURATION (0.199394ms)
+✔ T6: start in the past -> START_IN_PAST (0.210289ms)
+✔ T7: adjacent 10:30, 30 min -> AVAILABLE (no overlap) (0.165871ms)
+✔ T8: bookings unchanged after all checks (0.915745ms)
+✔ extra: invalid input -> INVALID_INPUT with readable message (0.290535ms)
+✔ extra: 120 min is allowed (upper bound inclusive) (0.416806ms)
+✔ extra: start equal to now is in the past (must be strictly future) (0.207216ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 97.806506
+exit=0
